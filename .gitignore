@@ -1,5 +1,6 @@
 # ESP-IDF build outputs and generated artifacts
 build/
+managed_components/
 sdkconfig.old
 .cache/
 *.bin
