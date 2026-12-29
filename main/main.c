@@ -29,8 +29,8 @@
 
 #define MAX_USERS 100
 #define NORMAL_FONT_SCALE 2
-#define WIFI_SSID "El Guerrero"
-#define WIFI_PASS "Waleska5500"
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASS "YOUR_WIFI_PASSWORD"
 #define MAX_PAGE_DIGITS 3
 #define BUZZER_PIN 19
 #define SCREEN_WIDTH 128
