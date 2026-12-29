@@ -1,1 +1,12 @@
-./build/
+# ESP-IDF build outputs and generated artifacts
+build/
+sdkconfig.old
+.cache/
+*.bin
+*.elf
+*.map
+*.zip
+
+# Editor & OS files
+.DS_Store
+Thumbs.db

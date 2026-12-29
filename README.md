@@ -1,94 +1,77 @@
-# 🖐️ ULAttendance: Fingerprint Attendance System
+# ULAttendance (SAB) — Biometric Fingerprint Attendance System
 
-## 🏫 A Project from Universidad de Los Andes (ULA), Venezuela
-
-### 👨‍🔬 Developed by Omar Andrade and Eduardo Sulbaran
-
----
-
-## 🌟 Project Overview
-
-Welcome to ULAttendance, an innovative fingerprint-based attendance system born in the heart of the Andes! This project combines cutting-edge biometric technology with the spirit of Venezuelan ingenuity to revolutionize how attendance is tracked in educational and professional settings.
-
-### 🇻🇪 Made in Venezuela, for the World
-
-ULAttendance is proudly developed at the Universidad de Los Andes, showcasing the talent and creativity of Venezuelan engineers. Our system proves that great innovations can come from anywhere, even amidst challenges.
+**Developed at Universidad de Los Andes (ULA), Mérida, Venezuela**  
+Authors: **Omar Andrade** & **Eduardo Sulbaran**
 
 ---
 
-## 🔑 Key Features
+## Overview
 
-- **Biometric Authentication**: Utilizes AS608 fingerprint sensor for secure and quick identification.
-- **User-Friendly Interface**: TFT display and keypad for easy interaction and setup.
-- **Robust Data Management**: Efficient storage and retrieval of user data and attendance logs.
-- **Time Synchronization**: Keeps accurate time with SNTP, ensuring precise attendance records.
-- **Flexible Connectivity**: WiFi capabilities for potential future expansions.
-- **Scalable Design**: Can handle multiple users and extensive attendance logs.
+**ULAttendance (SAB)** is an embedded biometric attendance and access-control system built on the **ESP32** microcontroller using **ESP-IDF** and **FreeRTOS**. Designed for educational and institutional environments, it combines fast fingerprint identification with local persistence, an interactive TFT/keypad UI, and network-synchronized timestamps.
 
 ---
 
-## 🛠️ Technology Stack
+## Key Features
 
-- **Hardware**: ESP32 microcontroller, AS608 fingerprint sensor, TFT display, Keypad
-- **Software**: FreeRTOS, ESP-IDF framework
-- **Storage**: NVS (Non-Volatile Storage), SD Card support
-- **Connectivity**: WiFi for time synchronization and potential future features
+- **Biometric Authentication:** Integrates the **AS608** optical fingerprint sensor for enrollment, matching, and verification.
+- **Interactive On-Device UI:** Custom graphics and menu navigation using a **128x160 TFT display**, matrix **keypad**, and **buzzer/DTMF** audio feedback.
+- **Persistent Data Storage:** Uses **NVS (Non-Volatile Storage)** for user profiles and **SD Card (SDMMC)** support for attendance logs.
+- **Accurate Timekeeping:** Connects over **Wi-Fi** to synchronize real-time clocks via **SNTP**.
+- **Modular ESP-IDF Architecture:** Organized into dedicated driver and service modules on top of FreeRTOS.
 
 ---
 
-## 🚀 Getting Started
+## Tech Stack & Hardware
 
-1. **Clone the Repository**
-   ```
-   git clone https://github.com/ULA-Venezuela/ULAttendance.git
+- **Microcontroller:** ESP32
+- **Peripherals:** AS608 Fingerprint Sensor, TFT Display (128x160), Matrix Keypad, SD Card, Buzzer
+- **Firmware Framework:** ESP-IDF (C / FreeRTOS)
+- **Storage & Networking:** NVS, SDMMC, Wi-Fi STA, SNTP
+
+---
+
+## Project Structure
+
+```text
+SAB/
+├── main/
+│   ├── main.c                     # Application entry point, Wi-Fi/SNTP setup & state machine
+│   ├── driver_as608*.c / .h       # AS608 fingerprint sensor driver & ESP32 UART interface
+│   ├── tft.c / draw.c / tft_font.h # TFT display driver and UI rendering routines
+│   ├── keypad.c / dtmf.c          # Matrix keypad input and audio/DTMF feedback
+│   ├── nvs_user_data_module.c     # NVS user record management
+│   ├── sd_mmc.c                   # SD card storage interface
+│   └── sntp_time_module.c         # SNTP clock synchronization
+├── components/
+│   └── sd_card/                   # Custom SD card component
+└── CMakeLists.txt
+```
+
+---
+
+## Getting Started
+
+1. **Install ESP-IDF**  
+   Follow the [official ESP-IDF Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/).
+
+2. **Clone the repository**
+   ```bash
+   git clone https://github.com/aricagua/SAB.git
+   cd SAB
    ```
 
-2. **Set Up ESP-IDF**
-   Follow the [official ESP-IDF setup guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
+3. **Configure Wi-Fi credentials**  
+   Update `WIFI_SSID` and `WIFI_PASS` in `main/main.c` (and review hardware pin definitions if your wiring differs).
 
-3. **Configure the Project**
-   ```
-   idf.py menuconfig
-   ```
-   Set your WiFi SSID and password in the project configuration.
-
-4. **Build and Flash**
-   ```
+4. **Build, flash, and monitor**
+   ```bash
+   idf.py set-target esp32
    idf.py build
-   idf.py -p (PORT) flash
-   ```
-
-5. **Monitor the Output**
-   ```
-   idf.py monitor
+   idf.py -p <PORT> flash monitor
    ```
 
 ---
 
-## 🤝 Contributing
+## License
 
-We welcome contributions from the global community! Whether you're fixing bugs, improving documentation, or proposing new features, your efforts are appreciated.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Universidad de Los Andes for fostering innovation
-- The open-source community for invaluable tools and libraries
-- Our families and friends for their unwavering support
-
----
-
-**¡Viva la innovación venezolana!** 🇻🇪✨
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
